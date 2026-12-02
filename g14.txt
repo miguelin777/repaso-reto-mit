@@ -1,0 +1,7 @@
+Ya con el modelo armado, lo que hicimos fue probarlo con casos concretos. Agarramos una entrega de las que más salen en la base, de 3 paquetes a 10 metros, y nada más le fuimos cambiando cuántas vueltas da a pie y si se estacionó bien o mal.
+
+En el caso A da dos vueltas pero está bien estacionado, y el modelo le da 1.05 riesgos por parada. En el caso B da una sola vuelta pero se estacionó mal, y sube a 1.14.
+
+Luego, con el optimizador de Minitab, dejamos fija la entrega y solo movimos lo que el repartidor sí puede decidir, que es dónde se para y cuántas vueltas da, y lo mejor salió una sola vuelta y bien estacionado, con 0.88.
+
+Y lo bueno es que no se queda en la fórmula, porque si buscas en la base las paradas que de verdad fueron así, los promedios dan 1.02, 1.00 y 0.85, o sea casi lo mismo, y la mejor opción tiene como 17 por ciento menos riesgo que el caso A.

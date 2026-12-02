@@ -1,0 +1,1 @@
+Y aquí están las referencias que usamos, sobre todo la base del MIT, los libros de regresión y las herramientas, que fueron Minitab y Colab.

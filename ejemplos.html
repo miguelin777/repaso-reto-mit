@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Argumentativo, ejemplos completos</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f6fa;color:#1f2937;line-height:1.55;font-size:17px}
+.w{max-width:780px;margin:0 auto;padding:16px}
+h1{font-size:24px;color:#1b2a4e;margin:6px 0}
+h2{font-size:21px;color:#fff;background:#1b2a4e;margin:26px 0 0;padding:12px 14px;border-radius:12px}
+h3{font-size:18px;color:#1b2a4e;margin:22px 0 4px;border-bottom:2px solid #d1d5db;padding-bottom:3px}
+.ley{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ley span{color:#fff;border-radius:7px;padding:3px 9px;font-size:14px;font-weight:600}
+.pide{background:#eceff1;border:2px dashed #90a4ae;border-radius:10px;padding:10px 13px;margin:12px 0;font-size:16px}
+.pide b{color:#37474f}
+.b{background:#fff;border-left:7px solid #999;border-radius:10px;padding:10px 13px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.b .et{display:inline-block;color:#fff;border-radius:6px;padding:2px 8px;font-size:13.5px;font-weight:700;margin-bottom:4px}
+.b p{margin:5px 0}
+.prob{border-color:#1e88e5}.prob .et{background:#1e88e5}
+.obj{border-color:#43a047}.obj .et{background:#43a047}
+.ysal{border-color:#8e24aa}.ysal .et{background:#8e24aa}
+.xs{border-color:#fb8c00}.xs .et{background:#fb8c00}
+.hip{border-color:#e53935}.hip .et{background:#e53935}
+.ana{border-color:#00897b}.ana .et{background:#00897b}
+.val{border-color:#6d4c41}.val .et{background:#6d4c41}
+.pre{border-color:#3949ab}.pre .et{background:#3949ab}
+.con{border-color:#2e7d32}.con .et{background:#2e7d32}
+.tip{background:#fff8d6;border-radius:10px;padding:9px 12px;margin:8px 0 14px;font-size:16px}
+.tip:before{content:"Tip  ";font-weight:800;color:#b26a00}
+.m{font-family:Consolas,Menlo,monospace;background:#f1f5f9;border-radius:6px;padding:6px 9px;margin:5px 0;font-size:15px;overflow-x:auto}
+.res{display:grid;grid-template-columns:1fr;gap:6px}
+.res .r{background:#f1f5f9;border-radius:8px;padding:7px 9px;font-size:15px}
+.res .r b{color:#1b2a4e}
+.res .i{font-size:16px}
+@media(min-width:700px){.res{grid-template-columns:1fr 1.25fr}}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+th,td{border:1px solid #d1d5db;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#eceff1}
+.menu{font-size:14px;color:#546e7a;margin:2px 0 6px}
+ol.tips li{margin:7px 0}
+a{color:#1b2a4e}
+</style>
+</head>
+<body><div class="w">
+
+<h1>Argumentativo, ejemplos completos</h1>
+<p>Dos exámenes resueltos de principio a fin, como creo que te los va a poner la maestra (me basé en tu examen de IN1001B, que fue con ella). Cada parte tiene su color para que te ubiques, y entre las respuestas van los tips.</p>
+<div class="ley">
+<span style="background:#1e88e5">Problema</span><span style="background:#43a047">Objetivo</span><span style="background:#8e24aa">Variable Y</span><span style="background:#fb8c00">Variables X</span><span style="background:#e53935">Hipótesis</span><span style="background:#00897b">Análisis</span><span style="background:#6d4c41">Validación</span><span style="background:#3949ab">Predicción</span><span style="background:#2e7d32">Conclusión</span>
+</div>
+<p><a href="argumentativo.html">← Plantilla y casos para practicar</a> · <a href="#tips">Ir a los tips para repasar</a></p>
+
+<div class="pide">
+<b>Así creo que te lo van a poner</b><br>
+IN1002B, Examen argumentativo. Nombre, matrícula y fecha.<br>
+<b>Contexto.</b> Con la base de datos proporcionada (Airbnb), desarrolla el contexto de un problema que requiera un análisis de regresión.<br>
+<b>En papel (1 hora, le tomas foto):</b> 1. Definición del problema. 2. Objetivo. 3. Variable de salida. 4. Variables de entrada. 5. Hipótesis.<br>
+<b>En la compu (Minitab):</b> 6. Análisis del modelo, con la interpretación al lado de cada tabla o gráfica en no más de 4 renglones. 7. Validación del modelo. 8. Escenarios de predicción y optimización. 9. Conclusión con la acción recomendada y sus limitaciones.<br>
+<b>Entrega:</b> PDF y archivo de Minitab.
+</div>
+
+<!-- ================= EJEMPLO 1 ================= -->
+<h2>Ejemplo 1 · Airbnb, regresión lineal (precio)</h2>
+
+<h3>Parte en papel</h3>
+
+<div class="b prob"><span class="et">1. Problema</span>
+<p>Un anfitrión tiene un depa cerca de la calle Cholula y no sabe cuánto cobrar por noche, porque ve anuncios que parecen iguales con precios muy diferentes, y no sabe qué características son las que hacen que un lugar se pueda cobrar más caro. Por eso vamos a analizar los 4,420 anuncios de Airbnb de la zona para ver qué se relaciona con el precio.</p></div>
+<div class="tip">El problema siempre lleva tres cosas: quién tiene el problema, qué le pasa y qué datos vas a usar (cuántos y de dónde). Inventarlo está bien, así lo pide el formato.</div>
+
+<div class="b obj"><span class="et">2. Objetivo</span>
+<p>Encontrar qué características del alojamiento se relacionan con el precio por noche y cuánto lo suben o lo bajan, con una regresión lineal múltiple, para recomendarle al anfitrión qué mejorar y poder estimar cuánto cobrar por su depa.</p></div>
+<div class="tip">Empieza con un verbo (encontrar, saber, estimar) y di qué modelo vas a usar y para qué le sirve a la persona del problema.</div>
+
+<div class="b ysal"><span class="et">3. Variable de salida (Y)</span>
+<p>La Y es el precio por noche en pesos (price). Es numérica, por eso uso regresión lineal múltiple, y es justo lo que el anfitrión quiere entender para cobrar mejor.</p></div>
+<div class="tip">Nombre, unidades, tipo y por qué ese tipo de regresión. Si es número va lineal, si es sí o no va logística.</div>
+
+<div class="b xs"><span class="et">4. Variables de entrada (X)</span>
+<table>
+<tr><th>Variable</th><th>Tipo</th><th>Cómo se mide</th><th>Qué espero</th></tr>
+<tr><td>Depto entero</td><td>sí o no</td><td>1 = depto entero, 0 = cuarto</td><td>sube</td></tr>
+<tr><td>Huéspedes</td><td>numérica</td><td>personas</td><td>sube</td></tr>
+<tr><td>Recámaras</td><td>numérica</td><td>número</td><td>sube</td></tr>
+<tr><td>Baños</td><td>numérica</td><td>número</td><td>sube</td></tr>
+<tr><td>Superhost</td><td>sí o no</td><td>1 = sí</td><td>sube</td></tr>
+<tr><td>Aire acondicionado</td><td>sí o no</td><td>1 = sí</td><td>sube</td></tr>
+<tr><td>Elevador</td><td>sí o no</td><td>1 = sí</td><td>sube</td></tr>
+<tr><td>Estacionamiento</td><td>sí o no</td><td>1 = sí</td><td>sube</td></tr>
+<tr><td>Amenidades</td><td>numérica</td><td>cuántas tiene</td><td>sube</td></tr>
+<tr><td>Km a Cholula</td><td>numérica</td><td>kilómetros</td><td>baja</td></tr>
+</table></div>
+<div class="tip">Las de sí o no se dicen con su código (1 = sí, 0 = no). Mete también alguna que no estés seguro que sirva, como el estacionamiento, porque luego el modelo te dice si se queda o no.</div>
+
+<div class="b hip"><span class="et">5. Hipótesis</span>
+<p><b>General</b></p>
+<div class="m">H0: β1 = β2 = … = β10 = 0 &nbsp;&nbsp; H1: al menos una βj ≠ 0</div>
+<p>H0: ninguna característica se relaciona con el precio por noche. H1: al menos una sí se relaciona con el precio.</p>
+<p><b>Una por cada variable</b> (H0: β = 0, no se relaciona con el precio promedio con lo demás igual · H1: β ≠ 0, sí se relaciona)</p>
+<div class="m">H0: β<sub>depto</sub> = 0 · H1: β<sub>depto</sub> ≠ 0 → rentar depto entero no / sí se relaciona con el precio</div>
+<div class="m">H0: β<sub>huésp</sub> = 0 · H1: β<sub>huésp</sub> ≠ 0 → el número de huéspedes no / sí se relaciona con el precio</div>
+<div class="m">H0: β<sub>recám</sub> = 0 · H1: β<sub>recám</sub> ≠ 0 → las recámaras no / sí se relacionan con el precio</div>
+<div class="m">H0: β<sub>baños</sub> = 0 · H1: β<sub>baños</sub> ≠ 0 → los baños no / sí se relacionan con el precio</div>
+<div class="m">H0: β<sub>superhost</sub> = 0 · H1: β<sub>superhost</sub> ≠ 0 → ser Superhost no / sí se relaciona con el precio</div>
+<div class="m">H0: β<sub>aire</sub> = 0 · H1: β<sub>aire</sub> ≠ 0 → el aire acondicionado no / sí se relaciona con el precio</div>
+<div class="m">H0: β<sub>elevador</sub> = 0 · H1: β<sub>elevador</sub> ≠ 0 → el elevador no / sí se relaciona con el precio</div>
+<div class="m">H0: β<sub>estac</sub> = 0 · H1: β<sub>estac</sub> ≠ 0 → el estacionamiento no / sí se relaciona con el precio</div>
+<div class="m">H0: β<sub>amenid</sub> = 0 · H1: β<sub>amenid</sub> ≠ 0 → las amenidades no / sí se relacionan con el precio</div>
+<div class="m">H0: β<sub>km</sub> = 0 · H1: β<sub>km</sub> ≠ 0 → la distancia a Cholula no / sí se relaciona con el precio</div>
+<p><b>Regla:</b> con α = 0.05, si el valor p es menor a 0.05 rechazo H0 y la variable sí aporta.</p></div>
+<div class="tip">Aquí perdiste puntos la vez pasada. Son <b>tantas hipótesis individuales como variables metiste</b>, más la general, más la regla. En el examen escríbelas completas en palabras, aquí las puse cortitas con "no / sí" para que veas el patrón.</div>
+
+<h3>Parte en la compu</h3>
+<p class="menu">Minitab: Estadísticas › Regresión › Regresión › Ajustar modelo de regresión › Paso a paso › Eliminación hacia atrás, α = 0.05. En Gráficas pon "Cuatro en uno".</p>
+
+<div class="b ana"><span class="et">6. Análisis</span>
+<div class="res">
+<div class="r"><b>Evolución del modelo</b><br>10 variables al inicio. Eliminación hacia atrás quita estacionamiento (p = 0.314). Quedan 9, todas con p &lt; 0.05.</div>
+<div class="i">Empecé con las 10 variables y fui quitando la de p más alto. Solo salió estacionamiento, porque su p fue 0.314, mayor a 0.05, así que no se rechaza su H0. Me quedé con 9 variables porque todas son significativas.</div>
+<div class="r"><b>Resumen del modelo</b><br>R² = 48.0% · R² aj = 47.9% · R² pred = 47.7%</div>
+<div class="i">El modelo explica el 47.9% de la variación del precio. El R² de predicción casi no baja, entonces no hay sobreajuste. Lo demás depende de cosas que no están en la base, como las fotos o la temporada.</div>
+<div class="r"><b>ANOVA</b><br>Regresión, valor p = 0.000</div>
+<div class="i">Como el valor p del modelo es menor a 0.05, rechazo la H0 general, o sea que al menos una variable sí se relaciona con el precio.</div>
+<div class="r"><b>Coeficientes (pesos por noche)</b><br>Depto entero +679 · Aire +348 · Elevador +289 · Recámara +265 · Baño +241 · Superhost +126 · Huésped +84 · Amenidad +2 · Km a Cholula −138</div>
+<div class="i">Rentar el depto entero sube el precio 679 pesos por noche con todo lo demás igual, el aire 348 y cada recámara 265. Cada km más lejos de Cholula lo baja 138. Todas con p &lt; 0.05, así que en todas rechazo H0.</div>
+<div class="r"><b>Pareto de efectos estandarizados</b><br>Todas las barras pasan la línea roja</div>
+<div class="i">Todas las variables pasan la línea del valor crítico, entonces todas tienen un efecto significativo en el precio, igual que dicen sus valores p.</div>
+</div></div>
+<div class="tip">Cada interpretación lleva cuatro cosas: qué digo, el número, qué significa y qué hace el dueño con eso. Y siempre "con todo lo demás igual" cuando hablas de un coeficiente.</div>
+<div class="tip">No digas "causa", di "se relaciona" o "se asocia". Con datos observados no se puede probar causa.</div>
+
+<div class="b val"><span class="et">7. Validación</span>
+<div class="res">
+<div class="r"><b>Normalidad</b> (probabilidad normal, Anderson-Darling)<br>AD = 71.82, p &lt; 0.005<br>H0: los residuos son normales · H1: no son normales</div>
+<div class="i">Como p es menor a 0.05 rechazo H0, los residuos no son normales, en la gráfica se separan de la línea en las orillas. Con 4,420 datos es muy fácil que esta prueba rechace.</div>
+<div class="r"><b>Varianza constante</b> (residuos contra ajustes)</div>
+<div class="i">Los puntos se van abriendo conforme sube el precio, entonces la varianza no es igual en todo el rango y los intervalos son menos confiables.</div>
+<div class="r"><b>Independencia</b> (residuos contra orden, Durbin-Watson = 1.80)</div>
+<div class="i">No se ve ningún patrón con el orden y el Durbin-Watson está cerca de 2, entonces los residuos sí son independientes.</div>
+<div class="r"><b>Multicolinealidad</b> (FIV)<br>El más alto es huéspedes con 3.43</div>
+<div class="i">Todos los FIV son menores a 5, entonces no hay variables que digan lo mismo.</div>
+<div class="r"><b>Atípicos</b><br>55 de 4,420 con residuo estandarizado mayor a 3</div>
+<div class="i">Son el 1.2% de los datos, son pocos y no cambian el modelo.</div>
+<div class="r"><b>Validación cruzada 70/30</b><br>R² entrenamiento 48.7% · prueba 46.1%</div>
+<div class="i">Con datos que el modelo no había visto baja poquito, entonces sí generaliza y no se aprendió los datos de memoria.</div>
+</div></div>
+<div class="tip">En cada prueba de validación pon su H0 y su H1 y si se rechaza o no. Que algo no se cumpla no tira el modelo, pero lo tienes que decir, eso da puntos.</div>
+
+<p class="menu">Minitab: Estadísticas › Regresión › Regresión › Predecir. Y para optimizar, Estadísticas › Regresión › Regresión › Optimizador de respuesta.</p>
+<div class="b pre"><span class="et">8. Predicción y optimización</span>
+<div class="res">
+<div class="r"><b>Escenario 1, depa de 2 recámaras, 1 baño, 4 huéspedes</b><br>Ŷ = 2,165 pesos · IC 2,097 a 2,233 · IP 766 a 3,563</div>
+<div class="i">Ese depa se debería rentar en unos 2,165 pesos por noche. El IC es para el promedio de muchos depas así y el IP para un solo depa, por eso es más ancho.</div>
+<div class="r"><b>Escenario 2, una recámara sola para 2 personas</b><br>Ŷ = 1,053 pesos · IP de −345 a 2,452</div>
+<div class="i">Un cuarto solo vale como la mitad. El IP empieza en negativo y un precio negativo no existe, es una limitación del modelo lineal.</div>
+<div class="r"><b>Optimización del escenario 1</b><br>Con aire y Superhost: Ŷ = 2,638 pesos</div>
+<div class="i">Dejé fijo el depa y solo moví lo que el anfitrión sí puede cambiar. Poniendo aire y llegando a Superhost sube 473 pesos por noche.</div>
+</div></div>
+<div class="tip">En la optimización deja fijo lo que no se puede cambiar (las recámaras del depa) y mueve solo lo que la persona sí controla. Como en tu diapositiva 14.</div>
+
+<div class="b con"><span class="et">9. Conclusión</span>
+<p>Le recomendaría al anfitrión rentar el depa completo, ponerle aire acondicionado y buscar ser Superhost, porque en el modelo las tres cosas suben el precio con valores p menores a 0.05, y con eso su depa pasaría de unos 2,165 a unos 2,638 pesos por noche. No le recomendaría gastar en estacionamiento, porque no salió significativo (p = 0.314) cuando ya se toma en cuenta el tamaño del depa. Lo que hay que tener en cuenta es que el modelo solo explica el 47.9% del precio y que los residuos no son normales ni tienen varianza igual, entonces sirve para saber qué conviene mejorar pero no para dar un precio exacto, y para un depa en otra zona o temporada ya no aplicaría igual. Lo que más aprendí es que un promedio solo te puede engañar, como con el estacionamiento, y que con varias variables juntas se ve qué es lo que de verdad pesa.</p></div>
+<div class="tip">La conclusión tiene cuatro partes: la acción, por qué (con números), las limitaciones (cuándo ya no aplica) y lo que aprendiste. Sacaste 10 de 10 aquí la vez pasada, sigue igual.</div>
+
+<!-- ================= EJEMPLO 2 ================= -->
+<h2>Ejemplo 2 · Airbnb, regresión logística (precio alto)</h2>
+
+<h3>Parte en papel</h3>
+<div class="b prob"><span class="et">1. Problema</span>
+<p>El mismo anfitrión quiere saber si su depa puede entrar en el grupo de los caros de la zona, porque así decide si le conviene invertir en mejoras o mejor cobrar como los demás. Vamos a usar los 4,420 anuncios de Airbnb.</p></div>
+<div class="b obj"><span class="et">2. Objetivo</span>
+<p>Encontrar qué características aumentan o disminuyen la probabilidad de que un anuncio tenga precio alto, con una regresión logística binaria, para recomendar qué mejorar y estimar la probabilidad de su depa.</p></div>
+<div class="b ysal"><span class="et">3. Variable de salida (Y)</span>
+<p>Precio alto, que vale 1 si el precio por noche es mayor a la mediana (1,815 pesos) y 0 si no. Es de sí o no, por eso uso regresión logística, porque una lineal me podría dar probabilidades de más de 100% o negativas.</p></div>
+<div class="tip">Si la Y es de sí o no, di qué es el 1 y qué es el 0, y de dónde sale el corte (aquí la mediana).</div>
+<div class="b xs"><span class="et">4. Variables de entrada (X)</span>
+<p>Las mismas de la tabla del ejemplo 1, con su tipo y su código.</p></div>
+<div class="b hip"><span class="et">5. Hipótesis</span>
+<div class="m">H0: β1 = … = β10 = 0 &nbsp;&nbsp; H1: al menos una βj ≠ 0</div>
+<p>H0: ninguna característica cambia la probabilidad de que el anuncio tenga precio alto. H1: al menos una sí la cambia.</p>
+<div class="m">H0: β<sub>aire</sub> = 0 (OR = 1) · H1: β<sub>aire</sub> ≠ 0 (OR ≠ 1)</div>
+<p>H0: tener aire no cambia la probabilidad de precio alto. H1: tener aire sí la cambia. Y así una por cada una de las 10.</p>
+<p><b>Regla:</b> α = 0.05, si p &lt; 0.05 rechazo H0.</p></div>
+<div class="tip">En la logística cambias "se relaciona con el precio" por "cambia la probabilidad de precio alto". Lo de OR = 1 es opcional pero se ve bien.</div>
+
+<h3>Parte en la compu</h3>
+<p class="menu">Minitab: Estadísticas › Regresión › Regresión logística binaria › Ajustar modelo logístico binario, con Paso a paso igual que en la lineal.</p>
+<div class="b ana"><span class="et">6. Análisis</span>
+<div class="res">
+<div class="r"><b>Resumen del modelo</b><br>Área bajo la curva ROC = 0.8567</div>
+<div class="i">Si agarro un depa caro y uno barato al azar, el modelo le da más probabilidad al caro como 86 de cada 100 veces, eso es muy bueno (0.5 sería un volado).</div>
+<div class="r"><b>Relación de probabilidades (OR)</b><br>Depto entero 6.03 (IC 4.69 a 7.77) · Aire 2.61 · Baños 2.19 · Elevador 2.12 · Recámaras 1.91 · Superhost 1.48 · Huéspedes 1.26 · Amenidades 1.01 · Km 0.71</div>
+<div class="i">Ser depto entero multiplica por 6.03 los momios de tener precio alto, con lo demás igual, y su intervalo no incluye el 1, entonces es significativo. Cada km más lejos los multiplica por 0.71, o sea que los baja.</div>
+<div class="r"><b>Ecuación</b><br>Y' = −4.759 + 1.798 depto + 0.2338 huésp + 0.782 baños + 0.649 recám + 0.00911 amenid + …<br>P = e<sup>Y'</sup> / (1 + e<sup>Y'</sup>)</div>
+<div class="i">Primero se saca Y' sumando y luego se mete en la fórmula de la curva en S, que siempre da una probabilidad entre 0 y 100%.</div>
+</div></div>
+<div class="tip">OR mayor a 1 empuja al sí, menor a 1 empuja al no. Si su intervalo incluye el 1, no es significativo. Y momios no es lo mismo que probabilidad, no digas "6 veces más probable".</div>
+
+<div class="b val"><span class="et">7. Validación</span>
+<div class="res">
+<div class="r"><b>Matriz de confusión (corte 0.5)</b><br>VP 1,679 · FP 461 · FN 530 · VN 1,750<br>Sensibilidad 76.0% · Especificidad 79.1% · Exactitud 77.6%</div>
+<div class="i">De los depas que sí son caros atrapa el 76%, y de los que no lo son acierta el 79%. En total le atina al 77.6%.</div>
+<div class="r"><b>Bondad de ajuste, Hosmer-Lemeshow</b><br>p = 0.004<br>H0: el modelo ajusta bien · H1: no ajusta bien</div>
+<div class="i">Aquí uno quiere p mayor a 0.05. Salió 0.004, entonces las probabilidades no están perfectamente calibradas en todos los grupos, aunque ordena muy bien (ROC 0.86). Con 4,420 datos esta prueba rechaza muy fácil.</div>
+<div class="r"><b>Validación 70/30</b><br>ROC entrenamiento 0.8545 · prueba 0.8595</div>
+<div class="i">Con datos nuevos sale igual, entonces el modelo sí generaliza.</div>
+</div></div>
+<div class="tip">Hosmer-Lemeshow va al revés que los valores p de las variables, ahí quieres que salga <b>mayor</b> a 0.05.</div>
+
+<div class="b pre"><span class="et">8. Predicción</span>
+<div class="res">
+<div class="r"><b>Depa de 2 recámaras, 1 baño, 4 huéspedes</b><br>Y' = 0.392 → P = 59.7%</div>
+<div class="i">Ese depa tiene como 60% de probabilidad de estar en el grupo de precio alto.</div>
+<div class="r"><b>Recámara sola</b> → P ≈ 7% · <b>Depa con aire y Superhost</b> → P ≈ 85%</div>
+<div class="i">Si le pone aire y llega a Superhost pasa de 60% a 85%, entonces sí le conviene invertir en eso.</div>
+</div></div>
+
+<div class="b con"><span class="et">9. Conclusión</span>
+<p>Le recomendaría al anfitrión rentar el depa completo, ponerle aire y buscar ser Superhost, porque las tres cosas tienen OR mayor a 1 y son significativas, y con eso la probabilidad de que su depa esté entre los caros sube de 60% a 85%. El modelo ordena muy bien (ROC de 0.86 y casi igual con datos de prueba), pero la prueba de Hosmer-Lemeshow salió con p de 0.004, entonces las probabilidades exactas hay que tomarlas como aproximadas, y el corte de la mediana es para esta zona, en otra ya cambiaría. Aprendí que la logística sirve cuando la pregunta es de sí o no y que un número de momios no se lee igual que una probabilidad.</p></div>
+
+<!-- ================= TIPS ================= -->
+<h2 id="tips">Los tips para repasar antes de entrar</h2>
+<ol class="tips">
+<li><b>Hipótesis completas.</b> La general, una por cada variable y la regla con α = 0.05. Aquí se te fueron puntos la vez pasada.</li>
+<li><b>Problema.</b> Quién, qué le pasa y qué datos vas a usar.</li>
+<li><b>Objetivo.</b> Verbo, qué modelo y para qué le sirve a la persona.</li>
+<li><b>Y.</b> Nombre, unidades, tipo y por qué esa regresión. Número es lineal, sí o no es logística.</li>
+<li><b>X.</b> En tablita, con tipo y código 1 = sí, 0 = no.</li>
+<li><b>Coeficiente.</b> "Sube tantos pesos, con todo lo demás igual."</li>
+<li><b>Nunca digas "causa".</b> Di "se relaciona" o "se asocia".</li>
+<li><b>Valor p menor a 0.05</b> es rechazar H0, o sea que la variable sí aporta.</li>
+<li><b>R² ajustado</b> para escoger el modelo, <b>R² de predicción</b> para ver si hay sobreajuste.</li>
+<li><b>FIV menor a 5</b>, si no, hay variables repetidas.</li>
+<li><b>Validación.</b> Cada prueba con H0, H1 y si se rechaza. Normalidad, varianza, independencia, FIV y atípicos.</li>
+<li><b>Hosmer-Lemeshow</b> al revés, quieres p mayor a 0.05.</li>
+<li><b>OR.</b> Mayor a 1 sube, menor a 1 baja, si el intervalo incluye el 1 no es significativo.</li>
+<li><b>IP más ancho que IC.</b> El IC es para el promedio, el IP para uno solo. Si el IP sale negativo, dilo como limitación.</li>
+<li><b>Optimizar.</b> Fijo lo que no se puede cambiar, libre lo que la persona sí controla.</li>
+<li><b>Conclusión.</b> Acción, por qué con números, limitaciones y lo que aprendiste.</li>
+<li><b>Interpretación de 4 renglones.</b> Qué digo, el número, qué significa y qué se hace con eso.</li>
+<li><b>Captura bien los datos</b> en Minitab y revísalos dos veces, la otra vez ahí perdiste 5 puntos.</li>
+</ol>
+<p><a href="argumentativo.html">← Plantilla y casos para practicar</a> · <a href="./">Repaso de tus diapositivas</a></p>
+
+</div></body></html>

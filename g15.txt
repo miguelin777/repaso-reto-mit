@@ -1,0 +1,9 @@
+Ya para cerrar, lo que vimos es que la última milla en México es casi toda informal y en moto, con paradas cortitas pero con tiempos muertos, gente que se estaciona donde no debe y bastantes riesgos. Para poder verlo, limpiamos la base de 4357 a 3771 registros.
+
+El modelo nos dijo que el riesgo sube sobre todo en Toluca, al estacionarse mal y con cada vuelta, y que lo que hace que den varias vueltas son los paquetes.
+
+De ahí salen las propuestas. La primera es justo lo que acabamos de ver, una sola vuelta y bien estacionado, que en la base bajó el riesgo de 1.00 a 0.85.
+
+Otra es no pasar de 5 paquetes por parada, porque cuando llevan como 15, el 67.5 por ciento tuvo que dar dos o más vueltas, y con pocos paquetes solo el 10.4 por ciento. Esto le sirve más que nada a las vans y a los camiones, porque las motos casi siempre ya llevan pocos.
+
+Y por último, hacer zonas de carga y descarga, empezando por Toluca y Puebla, que es donde el riesgo salió más alto.
