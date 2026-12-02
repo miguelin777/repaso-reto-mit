@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulacro argumentativo, parte de papel</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f6fa;color:#1f2937;line-height:1.55;font-size:17px}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:24px;color:#1b2a4e;margin:6px 0 4px}
+h2{font-size:20px;color:#fff;background:#1b2a4e;margin:0;padding:12px 14px;border-radius:12px 12px 0 0}
+h3{font-size:17px;color:#1b2a4e;margin:16px 0 6px}
+.card{background:#fff;border-radius:12px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.in{padding:12px 14px}
+.hueco{background:#fff8d6;border-radius:10px;padding:10px 12px;margin:8px 0}
+.hueco b.u{background:#ffe45e;padding:0 4px;border-radius:4px;font-weight:600}
+.ojo{background:#ffebee;border-left:4px solid #e53935;border-radius:8px;padding:10px 12px;margin:10px 0}
+.tip{background:#e3f2fd;border-radius:10px;padding:10px 12px;margin:10px 0}
+.hip{font-family:Consolas,Menlo,monospace;background:#f1f5f9;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:15.5px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}
+th,td{border:1px solid #d1d5db;padding:6px 7px;text-align:left;vertical-align:top}
+th{background:#1b2a4e;color:#fff}
+details{background:#f8fafc;border:1px solid #e5e7eb;border-radius:10px;margin:10px 0;padding:10px 12px}
+summary{font-weight:700;color:#1b2a4e;cursor:pointer}
+.reloj{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.reloj button{background:#1b2a4e;color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:16px}
+.reloj span{font-size:26px;font-weight:700;color:#1b2a4e;min-width:90px}
+.caso{background:#eef6fd;border-radius:10px;padding:10px 12px}
+.top a{color:#1b2a4e}
+</style>
+</head>
+<body><div class="w">
+
+<h1>Simulacro, parte de papel del argumentativo</h1>
+<p>Para practicar lo que se escribe a mano antes de usar Minitab. Arriba está cómo va a ser y la plantilla, luego dos ejemplos resueltos con Airbnb y al final dos casos para que los hagas tú con reloj.</p>
+
+<!-- ======== COMO VA A SER ======== -->
+<div class="card">
+<h2>1. Cómo va a ser (lo más probable)</h2>
+<div class="in">
+<p>Con la misma maestra en IN1001B fue así: primero <b>una hora en papel</b>, le tomabas foto y la pegabas en el Word, y luego la parte de la <b>compu con Minitab</b>. Para este examen lo más seguro es que sea igual pero con <b>regresión</b> en vez de diseño de experimentos. Esto lo deduzco de tu examen pasado y de que el reto dice que lo de Airbnb es "preparación para el examen argumentativo", no lo dice Canvas tal cual.</p>
+<p>En papel seguramente te piden esto, en este orden:</p>
+<table>
+<tr><th>#</th><th>Lo que piden</th><th>En tu examen pasado</th></tr>
+<tr><td>1</td><td>Definición del problema (inventas el contexto)</td><td>La panadería, 7.5 de 7.5</td></tr>
+<tr><td>2</td><td>Objetivo</td><td>5 de 5</td></tr>
+<tr><td>3</td><td>Variable de salida (Y)</td><td>7.5 de 7.5</td></tr>
+<tr><td>4</td><td>Variables de entrada (X). Antes eran factores y niveles</td><td>7.5 de 7.5</td></tr>
+<tr><td>5</td><td>Hipótesis nula y alterna</td><td><b>6.37 de 8.5</b>, aquí perdiste</td></tr>
+</table>
+<div class="ojo"><b>Lo que aprendimos de la vez pasada.</b> Pusiste la hipótesis general y la de un factor (la masa), pero la rúbrica quería <b>todas</b>. Ahora pon la general y luego <b>una para cada variable</b>, en símbolos y en palabras, y al final la regla de decisión con α = 0.05. Con eso es el puntaje completo.</div>
+</div>
+</div>
+
+<!-- ======== PLANTILLA ======== -->
+<div class="card">
+<h2>2. La plantilla para memorizar</h2>
+<div class="in">
+<p>Lo amarillo es lo que cambias según el caso. Lo demás lo puedes escribir casi igual siempre.</p>
+
+<h3>1. Definición del problema</h3>
+<div class="hueco"><b class="u">Quién</b> tiene el problema de que <b class="u">qué pasa</b>, y no sabe bien qué cosas hacen que <b class="u">la Y</b> suba o baje. Por eso vamos a analizar <b class="u">los datos, cuántos y de dónde</b> para encontrar qué variables se relacionan con <b class="u">la Y</b>.</div>
+
+<h3>2. Objetivo</h3>
+<div class="hueco">Encontrar qué variables se relacionan con <b class="u">la Y</b> y cuánto la suben o la bajan, usando una <b class="u">regresión lineal múltiple / regresión logística binaria</b>, para recomendarle a <b class="u">quién</b> qué hacer y poder <b class="u">predecir la Y</b> en casos nuevos.</div>
+
+<h3>3. Variable de salida (Y)</h3>
+<div class="hueco">La variable de salida es <b class="u">nombre</b>, que mide <b class="u">qué</b> en <b class="u">unidades</b>. Es <b class="u">numérica, por eso uso regresión lineal múltiple / de sí o no (1 = sí, 0 = no), por eso uso regresión logística</b>. Se relaciona con el objetivo porque es justo lo que queremos <b class="u">subir / bajar / entender</b>.</div>
+
+<h3>4. Variables de entrada (X)</h3>
+<p>Mejor en tablita, es más rápido y se ve ordenado:</p>
+<table>
+<tr><th>Variable</th><th>Tipo</th><th>Cómo se mide</th><th>Qué espero</th></tr>
+<tr><td>X1</td><td>numérica</td><td>unidades</td><td>que suba la Y</td></tr>
+<tr><td>X2</td><td>de sí o no</td><td>1 = sí, 0 = no</td><td>que baje la Y</td></tr>
+</table>
+
+<h3>5. Hipótesis</h3>
+<p><b>General (del modelo completo):</b></p>
+<div class="hip">H0: β1 = β2 = … = βk = 0<br>H1: al menos una βj ≠ 0</div>
+<div class="hueco">H0: ninguna de las variables se relaciona con <b class="u">la Y</b>, o sea que el modelo no sirve.<br>H1: por lo menos una variable sí se relaciona con <b class="u">la Y</b>.</div>
+<p><b>Una para cada variable:</b></p>
+<div class="hip">H0: β<sub>X1</sub> = 0<br>H1: β<sub>X1</sub> ≠ 0</div>
+<div class="hueco">H0: <b class="u">X1</b> no se relaciona con <b class="u">la Y</b> promedio, con las demás variables iguales.<br>H1: <b class="u">X1</b> sí se relaciona con <b class="u">la Y</b> promedio, con las demás variables iguales.</div>
+<p>Y así con X2, X3... todas.</p>
+<p><b>Regla de decisión:</b></p>
+<div class="hueco">Con α = 0.05, si el valor p es menor a 0.05 se rechaza H0 y la variable sí aporta. Si es mayor, no se rechaza y la quito del modelo.</div>
+
+<div class="tip"><b>En la logística</b> es igual, nada más cambias "se relaciona con la Y" por "cambia la <b>probabilidad</b> de que pase". También puedes poner que H0 es que la relación de probabilidades (OR) es igual a 1.</div>
+
+<h3>6. Por si te piden más (plan de análisis)</h3>
+<div class="hueco">Voy a usar eliminación hacia atrás con α = 0.05, quitando cada vez la variable con el valor p más alto. Para validar voy a revisar el R² ajustado y el R² de predicción, que los FIV sean menores a 5 y los residuos (normalidad, varianza constante, independencia y atípicos). En la logística reviso las pruebas de bondad de ajuste, la curva ROC y la matriz de confusión.</div>
+</div>
+</div>
+
+<!-- ======== EJEMPLO LINEAL ======== -->
+<div class="card">
+<h2>3. Ejemplo resuelto, Airbnb lineal</h2>
+<div class="in">
+<p>Así lo escribirías con la base de Airbnb si la Y es el precio. Léelo en voz alta para que se te pegue cómo suena.</p>
+<p><b>1. Problema.</b> Un anfitrión tiene un depa cerca de la calle Cholula y no sabe cuánto cobrar por noche, porque ve anuncios que parecen iguales con precios muy diferentes, y no sabe qué características son las que hacen que un lugar se pueda cobrar más caro. Por eso vamos a analizar los 4,420 anuncios de Airbnb de la zona para ver qué se relaciona con el precio.</p>
+<p><b>2. Objetivo.</b> Encontrar qué características del alojamiento se relacionan con el precio por noche y cuánto lo suben o lo bajan, con una regresión lineal múltiple, para recomendarle al anfitrión qué mejorar y poder estimar cuánto cobrar por su depa.</p>
+<p><b>3. Variable de salida.</b> La Y es el precio por noche en pesos (price). Es numérica, por eso uso regresión lineal múltiple, y es justo lo que el anfitrión quiere entender para cobrar mejor.</p>
+<p><b>4. Variables de entrada.</b></p>
+<table>
+<tr><th>Variable</th><th>Tipo</th><th>Cómo se mide</th><th>Qué espero</th></tr>
+<tr><td>Depto entero</td><td>sí o no</td><td>1 = depto entero, 0 = cuarto</td><td>sube el precio</td></tr>
+<tr><td>Huéspedes</td><td>numérica</td><td>personas</td><td>sube</td></tr>
+<tr><td>Recámaras</td><td>numérica</td><td>número</td><td>sube</td></tr>
+<tr><td>Baños</td><td>numérica</td><td>número</td><td>sube</td></tr>
+<tr><td>Superhost</td><td>sí o no</td><td>1 = sí</td><td>sube</td></tr>
+<tr><td>Aire acondicionado</td><td>sí o no</td><td>1 = sí</td><td>sube</td></tr>
+<tr><td>Elevador</td><td>sí o no</td><td>1 = sí</td><td>sube</td></tr>
+<tr><td>Amenidades</td><td>numérica</td><td>número de amenidades</td><td>sube</td></tr>
+<tr><td>Km a Cholula</td><td>numérica</td><td>kilómetros</td><td>baja, más lejos más barato</td></tr>
+</table>
+<p><b>5. Hipótesis.</b></p>
+<div class="hip">H0: β1 = β2 = … = β9 = 0<br>H1: al menos una βj ≠ 0</div>
+<p>H0: ninguna de las características se relaciona con el precio por noche. H1: al menos una sí se relaciona con el precio.</p>
+<div class="hip">H0: β<sub>recámaras</sub> = 0 &nbsp; H1: β<sub>recámaras</sub> ≠ 0</div>
+<p>H0: el número de recámaras no se relaciona con el precio promedio por noche, con lo demás igual. H1: el número de recámaras sí se relaciona con el precio promedio por noche.</p>
+<div class="hip">H0: β<sub>superhost</sub> = 0 &nbsp; H1: β<sub>superhost</sub> ≠ 0</div>
+<p>H0: ser Superhost no se relaciona con el precio promedio por noche. H1: ser Superhost sí se relaciona con el precio promedio por noche.</p>
+<p>Y lo mismo para las otras siete (depto entero, huéspedes, baños, aire, elevador, amenidades y km). Regla: con α = 0.05, si p &lt; 0.05 rechazo H0.</p>
+<div class="tip">Ya en la compu salió que todas fueron significativas, R² ajustado de 47.9%, y la que más sube es depto entero (+679 pesos). Eso va en la parte de Minitab, no en la de papel.</div>
+</div>
+</div>
+
+<!-- ======== EJEMPLO LOGISTICA ======== -->
+<div class="card">
+<h2>4. Ejemplo resuelto, Airbnb logística</h2>
+<div class="in">
+<p><b>1. Problema.</b> El mismo anfitrión quiere saber si su depa puede entrar en el grupo de los caros, porque así sabría si le conviene invertir en mejoras o mejor cobrar como los demás.</p>
+<p><b>2. Objetivo.</b> Encontrar qué características aumentan o disminuyen la probabilidad de que un anuncio tenga precio alto, con una regresión logística binaria, para recomendar qué mejorar y estimar la probabilidad de su depa.</p>
+<p><b>3. Variable de salida.</b> Precio alto, que vale 1 si el precio por noche es mayor a la mediana (1,815 pesos) y 0 si no. Es de sí o no, por eso uso regresión logística, porque una lineal me podría dar probabilidades de más de 100% o negativas.</p>
+<p><b>4. Variables de entrada.</b> Las mismas nueve de la tabla de arriba.</p>
+<p><b>5. Hipótesis.</b></p>
+<div class="hip">H0: β1 = β2 = … = β9 = 0<br>H1: al menos una βj ≠ 0</div>
+<p>H0: ninguna característica cambia la probabilidad de que el anuncio tenga precio alto. H1: al menos una sí la cambia.</p>
+<div class="hip">H0: β<sub>aire</sub> = 0 (OR = 1) &nbsp; H1: β<sub>aire</sub> ≠ 0 (OR ≠ 1)</div>
+<p>H0: tener aire acondicionado no cambia la probabilidad de precio alto. H1: tener aire acondicionado sí cambia la probabilidad de precio alto.</p>
+<p>Y así para las demás. Misma regla, α = 0.05.</p>
+</div>
+</div>
+
+<!-- ======== PRACTICA ======== -->
+<div class="card">
+<h2>5. Ahora tú, con reloj</h2>
+<div class="in">
+<p>Agarra una hoja, pícale al reloj y escribe los 5 puntos a mano. Cuando acabes abre la respuesta y compara. Si te faltó alguna hipótesis, vuelve a hacer solo esa parte.</p>
+<div class="reloj"><button onclick="arranca(20)">20 min</button><button onclick="arranca(10)">10 min</button><button onclick="para()">Parar</button><span id="t">20:00</span></div>
+
+<h3>Caso A, la cafetería (lineal)</h3>
+<div class="caso">Te dan una base de 600 pedidos de una cafetería con estas columnas: <b>minutos de espera</b>, número de productos en el pedido, si fue en hora pico (1 o 0), número de baristas en el turno, si pagó con tarjeta (1 o 0) y si era quincena (1 o 0). Inventa el contexto y escribe los 5 puntos.</div>
+<details><summary>Ver respuesta modelo</summary>
+<p><b>1.</b> Una cafetería cerca del Tec tiene muchas quejas porque los pedidos tardan mucho en salir, sobre todo a ciertas horas, y el dueño no sabe si es por el tamaño del pedido, por la hora o porque hay poca gente trabajando. Por eso vamos a analizar 600 pedidos para ver qué se relaciona con el tiempo de espera.</p>
+<p><b>2.</b> Encontrar qué variables se relacionan con el tiempo de espera y cuánto lo suben o bajan, con una regresión lineal múltiple, para recomendarle al dueño qué cambiar y poder estimar cuánto va a tardar un pedido.</p>
+<p><b>3.</b> La Y son los minutos de espera, desde que se paga hasta que se entrega. Es numérica, por eso lineal múltiple, y es lo que queremos bajar.</p>
+<p><b>4.</b> Productos (numérica, espero que suba la espera), hora pico (1 = sí, sube), baristas (numérica, baja), tarjeta (1 = sí, a lo mejor sube poquito), quincena (1 = sí, sube porque va más gente).</p>
+<p><b>5.</b> General: H0: β1 = … = β5 = 0, ninguna variable se relaciona con el tiempo de espera. H1: al menos una sí. Luego una por variable, por ejemplo H0: β<sub>baristas</sub> = 0, el número de baristas no se relaciona con el tiempo promedio de espera, y H1: β<sub>baristas</sub> ≠ 0, sí se relaciona. Igual para productos, hora pico, tarjeta y quincena. α = 0.05, si p &lt; 0.05 rechazo H0.</p>
+<p><b>¿Tenías las 5 individuales?</b> Si no, ahí es donde se pierden puntos.</p>
+</details>
+
+<h3>Caso B, la tienda en línea (logística)</h3>
+<div class="caso">Te dan una base de 1,000 clientes de una tienda de ropa en línea con estas columnas: <b>si volvió a comprar en 3 meses (1 o 0)</b>, si usó cupón de descuento (1 o 0), días que tardó el envío, calificación que le dio al envío (1 a 5), cuánto gastó en su primera compra y su edad. Inventa el contexto y escribe los 5 puntos.</div>
+<details><summary>Ver respuesta modelo</summary>
+<p><b>1.</b> Una tienda de ropa en línea ve que muchos clientes compran una vez y ya no regresan, y no sabe qué es lo que hace que alguien sí vuelva, si son los descuentos, que el envío llegue rápido o cuánto gastó la primera vez. Vamos a analizar 1,000 clientes para ver qué se relaciona con que regresen.</p>
+<p><b>2.</b> Encontrar qué variables aumentan o disminuyen la probabilidad de que un cliente vuelva a comprar, con una regresión logística binaria, para recomendar en qué invertir y estimar la probabilidad de que un cliente nuevo regrese.</p>
+<p><b>3.</b> La Y es si volvió a comprar en los siguientes 3 meses, 1 si sí y 0 si no. Es de sí o no, por eso logística, porque la lineal me daría probabilidades fuera de 0 a 100%.</p>
+<p><b>4.</b> Cupón (1 = sí, espero que suba la probabilidad), días de envío (numérica, baja), calificación del envío (1 a 5, sube), gasto de la primera compra (pesos, sube), edad (años, no sé, por eso la meto a probar).</p>
+<p><b>5.</b> General: H0: β1 = … = β5 = 0, ninguna variable cambia la probabilidad de que vuelva a comprar. H1: al menos una sí. Por variable, por ejemplo H0: β<sub>envío</sub> = 0 (OR = 1), los días de envío no cambian la probabilidad de que regrese, y H1: β<sub>envío</sub> ≠ 0, sí la cambian. Igual con cupón, calificación, gasto y edad. α = 0.05.</p>
+</details>
+</div>
+</div>
+
+<!-- ======== CHECKLIST ======== -->
+<div class="card">
+<h2>6. Antes de tomarle foto a tu hoja</h2>
+<div class="in">
+<p>☐ Nombre y matrícula arriba.</p>
+<p>☐ Los 5 puntos numerados igual que en el formato.</p>
+<p>☐ La Y con sus unidades y por qué ese tipo de regresión.</p>
+<p>☐ Las X con su tipo y cómo se codifican (1 = sí, 0 = no).</p>
+<p>☐ Hipótesis general <b>y una por cada variable</b>, en símbolos y en palabras.</p>
+<p>☐ La regla con α = 0.05.</p>
+<p>☐ Letra clara y la foto con buena luz, que se lea todo.</p>
+<div class="tip">Y en la parte de la compu, lo que te bajó puntos la otra vez fue capturar mal los datos. Revisa dos veces que lo que metes a Minitab coincida con lo que te dieron.</div>
+<p class="top"><a href="./">← Volver al repaso de tus diapositivas</a></p>
+</div>
+</div>
+
+</div>
+<script>
+let fin=null,int=null;
+function pinta(){const s=Math.max(0,Math.round((fin-Date.now())/1000));document.getElementById('t').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(s===0){clearInterval(int);document.getElementById('t').textContent='¡Tiempo!';}}
+function arranca(m){clearInterval(int);fin=Date.now()+m*60000;pinta();int=setInterval(pinta,500);}
+function para(){clearInterval(int);}
+</script>
+</body></html>
