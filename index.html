@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi parte: diapositivas 14, 15 y 16</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f6fa;color:#1f2937;line-height:1.55;font-size:17px}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:24px;color:#1b2a4e;margin:6px 0 4px}
+h2{font-size:21px;color:#fff;background:#1b2a4e;margin:0;padding:12px 14px;border-radius:12px 12px 0 0}
+.card{background:#fff;border-radius:12px;margin:18px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.in{padding:12px 14px}
+img{width:100%;display:block;border-bottom:1px solid #e5e7eb}
+audio{width:100%;margin:6px 0 4px}
+h3{font-size:17px;color:#1b2a4e;margin:16px 0 6px}
+ol.m{padding-left:0;list-style:none;margin:0}
+ol.m li{position:relative;padding-left:38px;margin:9px 0}
+ol.m li b.n{position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:#e53935;color:#fff;text-align:center;line-height:27px;font-size:15px}
+.guion{background:#fff8d6;border-radius:10px;padding:10px 12px;font-size:17.5px}
+.tip{background:#e3f2fd;border-radius:10px;padding:10px 12px;margin-top:10px}
+.num{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.num span{background:#1b2a4e;color:#fff;border-radius:8px;padding:4px 9px;font-weight:600;font-size:15px}
+details{background:#fff;border-radius:10px;margin:8px 0;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+summary{font-weight:600;color:#1b2a4e;cursor:pointer}
+details p{margin:8px 0 2px}
+.suma{font-family:Consolas,monospace;background:#f1f5f9;border-radius:8px;padding:8px 10px;font-size:15.5px;overflow-x:auto;white-space:nowrap}
+.top{background:#1b2a4e;color:#fff;border-radius:12px;padding:12px 14px}
+.top a{color:#ffe45e}
+</style>
+</head>
+<body><div class="w">
+
+<h1>Mi parte del reto MIT</h1>
+<p>Diapositivas 14, 15 y 16. Arriba de cada una está la imagen con circulitos rojos, abajo qué significa cada circulito, el guion para decirlo y un audio para que lo oigas.</p>
+
+<div class="top">
+<b>Los números que tienes que traer en la cabeza</b>
+<div class="num"><span>A 1.05</span><span>B 1.14</span><span>Mejor 0.88</span></div>
+<div class="num"><span>Vida real 1.02 · 1.00 · 0.85</span><span>17% menos</span></div>
+<div class="num"><span>4,357 → 3,771</span><span>Toluca +0.41</span><span>Mal estacionado +0.26</span><span>Cada vuelta +0.17</span></div>
+<div class="num"><span>1.00 → 0.85</span><span>67.5% → 10.4%</span><span>Toluca y Puebla</span></div>
+</div>
+
+<!-- ============ 14 ============ -->
+<div class="card">
+<h2>Diapositiva 14 · Escenarios y optimización</h2>
+<img src="dia14.jpg" alt="Diapositiva 14">
+<div class="in">
+<h3>Qué es esto, dicho fácil</h3>
+<p>Es como jugar a "¿qué pasaría si...?". Agarramos una entrega normalita, de 3 paquetes a 10 metros, y le preguntamos al modelo cuánto riesgo espera si el repartidor hace las cosas de una forma o de otra. Lo único que cambia entre los casos es cuántas vueltas da caminando y si se estacionó bien o mal.</p>
+<ol class="m">
+<li><b class="n">1</b><b>Caso A, 1.05.</b> Da 2 vueltas a pie pero se estacionó bien. El modelo espera 1.05 riesgos en esa parada.</li>
+<li><b class="n">2</b><b>Caso B, 1.14.</b> Da 1 sola vuelta pero se estacionó mal. Sale más alto, porque estacionarse mal pesa más (+0.26) que una vuelta extra (+0.17).</li>
+<li><b class="n">3</b><b>Mejor opción, 0.88.</b> 1 vuelta y bien estacionado. Es la más baja porque no tiene ni la vuelta extra ni el estacionarse mal. La encontró el <b>Optimizador</b> de Minitab.</li>
+<li><b class="n">4</b><b>En la vida real.</b> Es el promedio de las paradas de la base que de verdad fueron así: 1.02, 1.00 y 0.85. Se parece mucho a lo que dijo el modelo, eso es lo bueno, la propuesta no sale nomás de una fórmula.</li>
+<li><b class="n">5</b><b>17% menos riesgo que A.</b> Es comparar 0.85 contra 1.02 en la vida real.</li>
+<li><b class="n">6</b><b>Las condiciones.</b> Los tres casos son la misma entrega, 3 paquetes a 10 metros.</li>
+</ol>
+
+<h3>Escúchalo</h3>
+<audio controls preload="none" src="guion14.wav"></audio>
+<h3>Guion</h3>
+<div class="guion">
+<p>Ya con el modelo armado, lo que hicimos fue probarlo con casos concretos. Agarramos una entrega de las que más salen en la base, de 3 paquetes a 10 metros, y nada más le fuimos cambiando cuántas vueltas da a pie y si se estacionó bien o mal.</p>
+<p>En el caso A da dos vueltas pero está bien estacionado, y el modelo le da 1.05 riesgos por parada. En el caso B da una sola vuelta pero se estacionó mal, y sube a 1.14.</p>
+<p>Luego, con el optimizador de Minitab, dejamos fija la entrega y solo movimos lo que el repartidor sí puede decidir, que es dónde se para y cuántas vueltas da, y lo mejor salió una sola vuelta y bien estacionado, con 0.88.</p>
+<p>Y lo bueno es que no se queda en la fórmula, porque si buscas en la base las paradas que de verdad fueron así, los promedios dan 1.02, 1.00 y 0.85, o sea casi lo mismo, y la mejor opción tiene como 17% menos riesgo que el caso A.</p>
+</div>
+<div class="tip"><b>Tip:</b> cuando digas cada número, señala su cuadro de izquierda a derecha (A, B y luego el azul). Al decir "en la vida real" baja la mano a la línea de abajo de cada cuadro. Se lleva como 1 minuto.</div>
+
+<h3>¿Cómo sale el 1.05? (por si te preguntan)</h3>
+<p>El modelo es una suma. Empieza con un número fijo (la constante, también le dicen β0, "beta cero") y luego le suma lo que vale cada cosa (β1, β2, β3...) multiplicado por cuánto hay de esa cosa (X). Si algo no pasa vale 0, y cualquier cosa por 0 da 0, entonces desaparece.</p>
+<p>Lo que es igual en los tres casos: constante 0.357 + sin marca 0.076 + 1 persona 0.218 + 1 equipo 0.065 = <b>0.715</b></p>
+<div class="suma">A: 0.715 + 2 vueltas × 0.167 = 1.05</div>
+<div class="suma">B: 0.715 + 1 vuelta × 0.167 + mal estacionado 0.262 = 1.14</div>
+<div class="suma">Mejor: 0.715 + 1 vuelta × 0.167 = 0.88</div>
+
+<h3>¿Qué hace el Optimizador?</h3>
+<p>Le dices a Minitab "búscame el riesgo más bajo". Todo lo de la entrega se dejó <b>fijo</b> (mismo día, misma ciudad, mismo vehículo, 1 persona) y solo se le dejó mover <b>dos cosas</b>: si se estaciona bien o mal, y cuántas vueltas da (de 1 a 3). Son las únicas que el repartidor decide cuando llega. Si le dejas mover todo, te diría algo sin sentido como "quédate parado sin entregar en un camión un domingo", y eso ya no es una entrega.</p>
+</div>
+</div>
+
+<!-- ============ 15 ============ -->
+<div class="card">
+<h2>Diapositiva 15 · Conclusiones</h2>
+<img src="dia15.jpg" alt="Diapositiva 15">
+<div class="in">
+<h3>Qué es esto, dicho fácil</h3>
+<p>Es el resumen de todo. A la izquierda va lo que aprendimos y a la derecha lo que proponemos hacer, y cada propuesta trae su número de la base para que no sea nomás opinión.</p>
+<ol class="m">
+<li><b class="n">1</b><b>Datos limpios.</b> La base pasó de 4,357 registros a 3,771. Se quitaron los que estaban fuera de México, los que no decían qué operación era y los formularios que duraron más de 30 minutos.</li>
+<li><b class="n">2</b><b>Lo que dijo el modelo.</b> El riesgo sube en Toluca (+0.41), al estacionarse mal (+0.26) y con cada vuelta (+0.17). Y lo que hace que den varias vueltas son los paquetes.</li>
+<li><b class="n">3</b><b>Propuesta 1, de 1.00 a 0.85.</b> Es la mejor opción de la diapositiva 14: una sola vuelta y bien estacionado.</li>
+<li><b class="n">4</b><b>Propuesta 2, de 67.5% a 10.4%.</b> Cuando en una parada hay como 15 paquetes, el 67.5% tuvo que dar 2 o más vueltas. Con pocos paquetes y cerca, solo el 10.4%. Ojo, son los paquetes <b>de esa parada</b>, no los que caben en el vehículo.</li>
+<li><b class="n">5</b><b>Propuesta 3, zonas de carga.</b> Lugares para pararse a cargar y descargar, empezando por Toluca y Puebla, que es donde el riesgo salió más alto.</li>
+</ol>
+
+<h3>Escúchalo</h3>
+<audio controls preload="none" src="guion15.wav"></audio>
+<h3>Guion</h3>
+<div class="guion">
+<p>Ya para cerrar, lo que vimos es que la última milla en México es casi toda informal y en moto, con paradas cortitas pero con tiempos muertos, gente que se estaciona donde no debe y bastantes riesgos. Para poder verlo, limpiamos la base de 4,357 a 3,771 registros.</p>
+<p>El modelo nos dijo que el riesgo sube sobre todo en Toluca, al estacionarse mal y con cada vuelta, y que lo que hace que den varias vueltas son los paquetes.</p>
+<p>De ahí salen las propuestas. La primera es justo lo que acabamos de ver, una sola vuelta y bien estacionado, que en la base bajó el riesgo de 1.00 a 0.85.</p>
+<p>Otra es no pasar de 5 paquetes por parada, porque cuando llevan como 15, el 67.5% tuvo que dar dos o más vueltas, y con pocos paquetes solo el 10.4%. Esto le sirve más que nada a las vans y a los camiones, porque las motos casi siempre ya llevan pocos.</p>
+<p>Y por último, hacer zonas de carga y descarga, empezando por Toluca y Puebla, que es donde el riesgo salió más alto.</p>
+</div>
+<div class="tip"><b>Tip:</b> primero la columna de la izquierda de arriba a abajo, luego el cuadro azul. Al empezar las propuestas di "la primera es justo lo de la diapositiva anterior", así se nota que todo va conectado. Se lleva como 1 minuto.</div>
+</div>
+</div>
+
+<!-- ============ 16 ============ -->
+<div class="card">
+<h2>Diapositiva 16 · Referencias</h2>
+<img src="dia16.jpg" alt="Diapositiva 16">
+<div class="in">
+<p>Esta casi no se explica, solo la mencionas y pasas. Son las fuentes en formato APA: la base del MIT, libros de regresión (Montgomery) y de análisis de datos (Hair, de ahí sale la regla de que el FIV tiene que ser menor a 5), datos del INEGI y de la OIT para el contexto, y las herramientas Minitab, Colab y scikit-learn.</p>
+<audio controls preload="none" src="guion16.wav"></audio>
+<div class="guion"><p>Y aquí están las referencias que usamos, sobre todo la base del MIT, los libros de regresión y las herramientas, que fueron Minitab y Colab.</p></div>
+</div>
+</div>
+
+<!-- ============ PREGUNTAS ============ -->
+<div class="card">
+<h2>Preguntas que te pueden hacer</h2>
+<div class="in">
+<details><summary>¿Qué es el índice de riesgo?</summary><p>Cuando observaban a un repartidor marcaban qué situaciones de riesgo veían. Había siete: clima, ir con el celular, mala postura, cruzar la calle, ir por un carril que no debe, ir corriendo y cargar demasiados paquetes. El índice cuenta cuántas se vieron. Si iba bajo la lluvia y con el celular, su índice es 2. En la base va de 0 a 6 y el promedio es 0.88.</p></details>
+<details><summary>¿Qué son las vueltas extra?</summary><p>Cuántas veces caminó el repartidor entre su vehículo y donde entrega. Si deja el paquete y regresa, es 1. Si tiene que regresar por más, son 2 o 3. "Vueltas extra" es cuando dio 2 o más, y pasó en el 21% de las operaciones activas.</p></details>
+<details><summary>¿Por qué escogieron esas dos variables?</summary><p>El riesgo porque tiene que ver con la seguridad del repartidor, que es lo social del reto. Las vueltas porque se pueden cambiar con decisiones, como cuántos paquetes llevar por parada. La duración se descartó porque medía lo que tardaba el observador en llenar el formulario, no al repartidor.</p></details>
+<details><summary>¿Por qué el R² es tan bajito (9%)?</summary><p>Porque el riesgo depende de cosas que no se ven al observar, como el tráfico de ese momento. Aun así todas las variables salieron significativas (p menor a 0.05). El modelo sirve para ver qué cosas pesan más, no para adivinar el riesgo de una entrega exacta.</p></details>
+<details><summary>¿Es solo de motos?</summary><p>No, entran todos los vehículos. Casi el 80% son motos, por eso parece. Con la misma cantidad de paquetes, moto y no moto dan casi igual de vueltas (con 1 a 5 paquetes, 14% contra 18%), entonces lo que importa son los paquetes, no el vehículo.</p></details>
+<details><summary>¿Las vueltas extra son por no encontrar dónde estacionarse?</summary><p>Los datos no dicen el porqué, solo cuentan las vueltas. Pero estacionarse mal ni siquiera quedó en el modelo de las vueltas, lo que más pesa son los paquetes. Entonces todo apunta a que es porque no pudo con todo en una sola vuelta.</p></details>
+<details><summary>¿Cuánto tiempo se ahorra?</summary><p>No lo prometas. La base no mide bien el tiempo del repartidor. Puedes decir "menos vueltas seguramente es menos tiempo, pero eso no lo medimos, por eso recomendamos medirlo en las siguientes fases".</p></details>
+<details><summary>¿Por qué el caso B sale peor que el A si da menos vueltas?</summary><p>Porque estacionarse mal pesa más (+0.26) que una vuelta extra (+0.17). En la vida real los dos quedaron casi igual (1.02 y 1.00). Lo seguro es decir que la mejor opción sale más baja que los dos, en el modelo y en la base.</p></details>
+<details><summary>¿Qué tan confiable es el modelo?</summary><p>Los errores no hacen ningún patrón y no hay variables repetidas (FIV menor a 5). No forman una campana perfecta porque el riesgo solo puede ser 0, 1, 2... El modelo de vueltas tiene una curva ROC de 0.749, o sea que acierta como 75 de cada 100 veces cuál parada va a dar más vueltas.</p></details>
+<details><summary>¿Con cuántos datos se hizo cada modelo?</summary><p>El de riesgo con los 3,771 registros. El de vueltas con las 2,831 operaciones activas, porque los otros 940 estaban esperando sin entregar y no dan vueltas.</p></details>
+<details><summary>¿Por qué Toluca y Puebla?</summary><p>Porque en el modelo son las ciudades donde más sube el riesgo: Toluca +0.41 y Puebla +0.15, comparadas con las demás ciudades.</p></details>
+<details><summary>Si no sé la respuesta</summary><p>Está bien decir "eso lo vimos en el reporte, si quiere le enseño el dato" o pasarle la pregunta a quien hizo esa parte. Mejor eso que inventar un número.</p></details>
+</div>
+</div>
+
+<div class="card">
+<h2>Tips para cuando presentes</h2>
+<div class="in">
+<p>Habla viendo al grupo, no a la pantalla, y nada más voltea para señalar el número que estás diciendo.</p>
+<p>Di los números despacio, por ejemplo "uno punto cero cinco", y haz una pausita después de cada uno.</p>
+<p>No tienes que decirlo palabra por palabra, con que digas la idea y los números está perfecto.</p>
+<p>Antes de empezar respira y di "ahora les voy a enseñar qué pasa si cambiamos cómo entrega el repartidor", así arrancas tranquilo.</p>
+<p>Tu parte completa dura como 2 minutos, no te aceleres.</p>
+</div>
+</div>
+
+</div></body></html>
