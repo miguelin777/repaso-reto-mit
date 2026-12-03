@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minitab paso a paso, base de Airbnb</title>
+<style>
+body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f6fa;color:#1f2937;line-height:1.55;font-size:17px}
+.w{max-width:780px;margin:0 auto;padding:16px}
+h1{font-size:24px;color:#1b2a4e;margin:6px 0}
+h2{font-size:21px;color:#fff;background:#1b2a4e;margin:26px 0 0;padding:12px 14px;border-radius:12px}
+h3{font-size:18px;color:#1b2a4e;margin:22px 0 4px;border-bottom:2px solid #d1d5db;padding-bottom:3px}
+.ruta{background:#1b2a4e;color:#fff;border-radius:9px;padding:8px 12px;margin:10px 0 6px;font-weight:700;font-size:16px}
+.ruta small{display:block;font-weight:400;color:#c7d2fe;font-size:14px}
+.paso{background:#fff;border-radius:10px;padding:10px 13px;margin:10px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.paso ol,.paso ul{margin:4px 0;padding-left:22px}
+.paso li{margin:4px 0}
+.sale{background:#e8f5e9;border-left:6px solid #2e7d32;border-radius:9px;padding:9px 12px;margin:10px 0}
+.sale:before{content:"Lo que te debe salir";display:block;font-weight:800;color:#2e7d32;font-size:14px;margin-bottom:3px}
+.dice{background:#e3f2fd;border-left:6px solid #1565c0;border-radius:9px;padding:9px 12px;margin:10px 0}
+.dice:before{content:"Lo que escribes junto (máximo 4 renglones)";display:block;font-weight:800;color:#1565c0;font-size:14px;margin-bottom:3px}
+.tip{background:#fff8d6;border-radius:10px;padding:9px 12px;margin:8px 0 14px;font-size:16px}
+.tip:before{content:"Tip  ";font-weight:800;color:#b26a00}
+.ojo{background:#ffebee;border-radius:10px;padding:9px 12px;margin:8px 0 14px;font-size:16px}
+.ojo:before{content:"Ojo  ";font-weight:800;color:#c62828}
+.m{font-family:Consolas,Menlo,monospace;background:#f1f5f9;border-radius:6px;padding:6px 9px;margin:5px 0;font-size:14.5px;overflow-x:auto;white-space:pre}
+code{font-family:Consolas,Menlo,monospace;background:#eef2f7;border-radius:4px;padding:0 4px;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+th,td{border:1px solid #d1d5db;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#eceff1}
+tr.no td{background:#fdecea}
+tr.y td{background:#f3e5f5}
+details{background:#fff;border-radius:10px;padding:8px 12px;margin:8px 0;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+summary{font-weight:700;cursor:pointer;color:#1b2a4e}
+.nav a{display:inline-block;background:#fff;border:1px solid #c5cae9;border-radius:8px;padding:5px 10px;margin:3px 4px 3px 0;font-size:15px;text-decoration:none}
+a{color:#1b2a4e}
+</style>
+</head>
+<body><div class="w">
+<h1>Minitab paso a paso con la base de Airbnb</h1>
+<p class="nav"><a href="ejemplos.html">← Ejemplos completos</a><a href="argumentativo.html">Simulacro</a><a href="#base">1. La base</a><a href="#abrir">2. Abrir</a><a href="#desc">3. Describir</a><a href="#lin">4. Lineal</a><a href="#log">5. Logística</a><a href="#hazlo">6. Hazlo tú</a></p>
+
+<div class="tip">Los números de esta página son los de la base "Base Final Airbnb" de 4,420 departamentos, los mismos de la página de ejemplos. Si la profa te da otra versión de la base, los números cambian un poco pero los pasos y la forma de leer cada tabla son iguales.</div>
+
+<h2 id="base">1. Conoce la base (5 minutos)</h2>
+
+<h3>El caso</h3>
+<p>Un dueño tiene un departamento en la calle Cholula, colonia Hipódromo (la Condesa), con 2 recámaras, 1 baño y sin estacionamiento, y lo quiere poner en Airbnb. Quiere saber cuánto cobrar por noche, si le conviene rentar el depa completo o solo un cuarto, y qué le puede mejorar para cobrar más.</p>
+
+<h3>De dónde salen los 4,420</h3>
+<p>Se bajaron 30,468 anuncios de toda la CDMX, se quedaron los que están a menos de 1.5 km de su depa (5,826), solo depas completos o cuartos privados (5,116), los que sí tenían precio (4,735), y se quitaron los precios atípicos de más de $4,999 la noche, que quedó en 4,420 anuncios con 39 columnas. Eso está en la hoja Bitácora del Excel.</p>
+
+<h3>Las columnas, por grupos</h3>
+<table>
+<tr><th>Grupo</th><th>Columna</th><th>Qué es</th><th>Cómo viene</th></tr>
+<tr class="y"><td><b>La Y</b></td><td><code>price</code></td><td>Precio por noche en pesos</td><td>de 224 a 4,993, mediana 1,815, promedio 1,983</td></tr>
+<tr><td rowspan="6">El depa</td><td><code>depto_entero</code></td><td>1 depa completo, 0 cuarto privado</td><td>77% son depas</td></tr>
+<tr><td><code>accommodates</code></td><td>Cuántos huéspedes caben</td><td>mediana 3</td></tr>
+<tr><td><code>bedrooms</code></td><td>Recámaras</td><td>0 a 4</td></tr>
+<tr><td><code>bathrooms</code></td><td>Baños (0.5 es medio baño)</td><td>0.5 a 4</td></tr>
+<tr><td><code>bano_privado</code></td><td>1 si el baño no se comparte</td><td>90% sí</td></tr>
+<tr><td><code>beds</code></td><td>Camas</td><td>1 a 9</td></tr>
+<tr><td rowspan="2">Ubicación</td><td><code>dist_cholula_km</code></td><td>Qué tan lejos está del depa del caso</td><td>0 a 1.5 km</td></tr>
+<tr><td><code>dist_parque_espana_km</code>, <code>dist_chapultepec_km</code></td><td>Distancia a esos parques</td><td>km</td></tr>
+<tr><td rowspan="2">Anfitrión</td><td><code>es_superhost</code></td><td>1 si tiene la insignia de Superhost</td><td>48% sí</td></tr>
+<tr><td><code>antiguedad_host_anios</code></td><td>Años como anfitrión</td><td>0 a 15.7</td></tr>
+<tr><td rowspan="3">Amenidades (1 sí, 0 no)</td><td><code>tiene_ac</code>, <code>tiene_elevador</code>, <code>tiene_estacionamiento</code></td><td>Aire acondicionado, elevador, estacionamiento</td><td>11%, 40% y 51% sí</td></tr>
+<tr><td><code>tiene_wifi</code>, <code>tiene_cocina</code>, <code>tiene_lavadora</code>, <code>tiene_balcon</code>, <code>tiene_self_checkin</code>, <code>tiene_workspace</code></td><td>Lo que dice su nombre</td><td>el wifi lo tiene casi el 100%, por eso no sirve</td></tr>
+<tr><td><code>num_amenidades</code></td><td>Cuántas amenidades tiene en total</td><td>mediana 37</td></tr>
+<tr><td>Reseñas y demanda</td><td><code>review_scores_*</code>, <code>number_of_reviews</code>, <code>reviews_per_month</code>, <code>minimum_nights</code>, <code>availability_365</code>, <code>estimated_occupancy_l365d</code></td><td>Calificaciones, reseñas, noches mínimas, disponibilidad, ocupación</td><td>casi no se relacionan con el precio</td></tr>
+<tr class="no"><td><b>No usar como X</b></td><td><code>id</code>, <code>latitude</code>, <code>longitude</code>, <code>neighbourhood_cleansed</code>, <code>property_type</code>, <code>room_type</code>, <code>price_Z</code>, <code>price_MinMax</code></td><td>Son llaves, coordenadas o texto. Y <b>price_Z y price_MinMax son el mismo precio escalado</b>, si los metes el modelo te da R² de 100% y es trampa</td><td></td></tr>
+</table>
+
+<h3>Cuáles se relacionan más con el precio (correlación r)</h3>
+<p>accommodates 0.55, bedrooms 0.53, beds 0.46, bathrooms 0.43, num_amenidades 0.32, y las de reseñas, disponibilidad y ocupación casi en 0. Por eso las X que se usan son las del depa, la ubicación, el Superhost y las amenidades que sí cambian el precio.</p>
+<div class="tip">Las X del modelo son 10, <code>depto_entero accommodates bathrooms bedrooms es_superhost tiene_estacionamiento tiene_ac tiene_elevador dist_cholula_km num_amenidades</code>. Apréndetelas así, primero lo del depa, luego el anfitrión, luego amenidades, luego ubicación.</div>
+
+<h2 id="abrir">2. Abrir la base en Minitab</h2>
+<div class="ruta">Archivo > Abrir (Ctrl+O)<small>Escoges el Excel. Si tiene varias hojas, Minitab te deja escoger cuál, y la buena es "Base Final Airbnb".</small></div>
+<div class="paso"><b>Plan B si no te deja escoger la hoja.</b> Abre el Excel, vete a la hoja Base Final Airbnb, Ctrl+A y Ctrl+C. En Minitab da clic en la celdita gris de los nombres, la que está justo abajo de C1, y Ctrl+V. Así se pegan los datos con sus nombres arriba.</div>
+<div class="sale">4,420 renglones y 39 columnas. Las columnas de texto salen con una T junto al número (por ejemplo C2-T), y <code>price</code> tiene que salir sin T, porque es número.</div>
+<div class="ojo">Si <code>price</code> sale con T, se pegó como texto (por ejemplo con signo de pesos) y la regresión no te va a dejar usarla. Revísalo antes de seguir.</div>
+
+<h2 id="desc">3. Describir antes de modelar</h2>
+<div class="ruta">Estadísticas > Estadísticas básicas > Mostrar estadísticas descriptivas<small>Variables: price accommodates bedrooms bathrooms</small></div>
+<div class="sale">price: N 4420, Media 1983, Desv.Est. 987, Mínimo 224, Mediana 1815, Máximo 4993.5</div>
+<div class="dice">El precio promedio por noche es de $1,983 y la mediana de $1,815, la media queda arriba de la mediana porque hay depas caros que jalan el promedio, o sea los datos están cargados a la derecha.</div>
+
+<div class="ruta">Gráfica > Histograma > Simple<small>Variable: price</small></div>
+<div class="ruta">Gráfica > Gráfica de caja > Un Y, Con grupos<small>Y: price, variable de grupo: depto_entero</small></div>
+<div class="dice">Los depas completos (1) cobran más que los cuartos privados (0), la caja del 1 está más arriba, y esto ya da una pista de que rentar todo el depa conviene.</div>
+<div class="ruta">Gráfica > Gráfica de dispersión > Simple<small>Y: price, X: accommodates</small></div>
+<div class="ruta">Estadísticas > Estadísticas básicas > Correlación<small>Variables: price y las 10 X. Te da la r y su valor p.</small></div>
+<div class="tip">Si en la correlación ves dos X muy pegadas entre sí (más de 0.8), es señal de que se van a pelear en el modelo, eso es la multicolinealidad y luego lo confirmas con el FIV.</div>
+
+<h2 id="lin">4. Regresión lineal: el precio</h2>
+<div class="ruta">Estadísticas > Regresión > Regresión > Ajustar modelo de regresión</div>
+<div class="paso"><ol>
+<li><b>Respuestas:</b> <code>price</code></li>
+<li><b>Predictores continuos:</b> las 10 X. Las binarias de 1 y 0 también van aquí, porque ya vienen codificadas.</li>
+<li><b>Predictores categóricos:</b> lo dejas vacío.</li>
+<li>Botón <b>Paso a paso</b>, método <b>Eliminación hacia atrás</b>, alfa para eliminar <b>0.05</b>, y palomeas que muestre la tabla de detalles de cada paso.</li>
+<li>Botón <b>Gráficas</b>, escoges <b>Cuatro en uno</b>.</li>
+<li>Botón <b>Resultados</b>, palomeas <b>Estadístico de Durbin-Watson</b>.</li>
+<li>Botón <b>Almacenamiento</b>, palomeas <b>Residuos</b> y <b>Ajustes</b>. Se crean dos columnas nuevas en la hoja, la de residuos se llama RESI1.</li>
+<li>Aceptar.</li>
+</ol></div>
+
+<h3>Qué leer, en este orden</h3>
+<div class="paso"><b>a) Eliminación de términos hacia atrás.</b> En el Paso 1 están las 10, y la de valor p más alto arriba de 0.05 se va.</div>
+<div class="sale">Sale <code>tiene_estacionamiento</code> con p = 0.314. En el Paso 2 quedan 9 y todas con p menor a 0.05, ahí para.</div>
+<div class="dice">Con eliminación hacia atrás y alfa de 0.05 se quitó tiene_estacionamiento (p = 0.314), entonces no rechazo H0 para el estacionamiento, o sea, ya tomando en cuenta lo demás del depa, tener estacionamiento no cambia el precio de forma significativa.</div>
+
+<div class="paso"><b>b) Análisis de Varianza.</b> Ve el renglón de Regresión, columna Valor p.</div>
+<div class="sale">Regresión, Valor p 0.000</div>
+<div class="dice">El valor p del modelo es 0.000, menor a 0.05, rechazo H0 general (β1 = ... = β9 = 0), al menos una X sí explica el precio y el modelo sirve.</div>
+
+<div class="paso"><b>c) Resumen del modelo.</b></div>
+<div class="sale">S = 712.6, R-cuadrado 48.0%, R-cuadrado(ajustado) 47.9%, R-cuadrado(pred) 47.7%</div>
+<div class="dice">El modelo explica el 48% de la variación del precio por noche, el ajustado y el de predicción casi no bajan, entonces no está sobreajustado, y en promedio se equivoca por unos $713 (S).</div>
+
+<div class="paso"><b>d) Coeficientes.</b> Columnas Coef, Valor p y FIV.</div>
+<div class="m">Término              Coef    Valor p   FIV
+Constante            292.1    0.000
+depto_entero         678.6    0.000    1.36
+accommodates          83.7    0.000    3.43
+bathrooms            241.5    0.000    1.75
+bedrooms             265.4    0.000    3.41
+es_superhost         125.5    0.000    1.18
+tiene_ac             347.9    0.000    1.03
+tiene_elevador       288.9    0.000    1.34
+dist_cholula_km     -138.0    0.000    1.03
+num_amenidades         2.35   0.008    1.48</div>
+<div class="dice">Todas tienen p menor a 0.05, rechazo H0 individual en cada una. Ser depa completo sube $679 la noche, el aire acondicionado $348, el elevador $289, cada recámara $265, cada baño $241, ser Superhost $126, cada huésped $84, y cada km más lejos baja $138. Los FIV son menores a 5, no hay multicolinealidad.</div>
+<div class="tip">El coeficiente se lee siempre igual, "si esta X sube en 1 y lo demás se queda igual, el precio cambia en tantos pesos". En las binarias, "tenerlo contra no tenerlo".</div>
+
+<div class="paso"><b>e) Ecuación de regresión.</b> La copias tal cual.</div>
+<div class="m">price = 292 + 679 depto_entero + 83.7 accommodates + 241 bathrooms
+        + 265 bedrooms + 126 es_superhost + 348 tiene_ac
+        + 289 tiene_elevador - 138 dist_cholula_km + 2.35 num_amenidades</div>
+
+<div class="paso"><b>f) Durbin-Watson.</b></div>
+<div class="sale">Estadístico de Durbin-Watson = 1.80</div>
+<div class="dice">El Durbin-Watson es 1.80, cercano a 2, los residuos son independientes, se cumple ese supuesto.</div>
+
+<div class="paso"><b>g) Cuatro en uno.</b> Son 4 gráficas de residuos.</div>
+<table>
+<tr><th>Gráfica</th><th>Qué quieres ver</th><th>Qué se ve aquí</th></tr>
+<tr><td>Probabilidad normal</td><td>Puntos sobre la línea recta</td><td>Se despegan en las puntas, los residuos no son normales</td></tr>
+<tr><td>vs. ajustes</td><td>Nube pareja, sin forma</td><td>Se abre como embudo, la varianza no es constante</td></tr>
+<tr><td>Histograma</td><td>Campana</td><td>Más o menos campana, con colas</td></tr>
+<tr><td>vs. orden</td><td>Sin patrón</td><td>Sin patrón, independencia bien</td></tr>
+</table>
+
+<div class="ruta">Estadísticas > Estadísticas básicas > Prueba de normalidad<small>Variable: RESI1, prueba Anderson-Darling</small></div>
+<div class="sale">AD = 71.82, Valor p &lt; 0.005</div>
+<div class="dice">H0 es que los residuos son normales, el valor p es menor a 0.005, rechazo H0, los residuos no son normales. Con 4,420 datos casi cualquier detalle sale significativo, el modelo sirve para estimar pero los intervalos de predicción hay que tomarlos con cuidado.</div>
+
+<div class="paso"><b>h) Ajustes y diagnósticos para observaciones poco comunes.</b> Es la lista con R (residuo grande) y X (valores raros en las X).</div>
+<div class="dice">Hay observaciones poco comunes, pero son pocas comparadas con 4,420 y ya se habían quitado los atípicos de precio en la limpieza, entonces no cambian la conclusión.</div>
+
+<h3>Predecir el depa del caso</h3>
+<div class="ruta">Estadísticas > Regresión > Regresión > Predecir<small>Escoges introducir valores individuales y llenas cada X</small></div>
+<div class="paso">depto_entero 1, accommodates 4, bathrooms 1, bedrooms 2, es_superhost 0, tiene_ac 0, tiene_elevador 0, dist_cholula_km 0, num_amenidades 37</div>
+<div class="sale">Ajuste 2,165 · IC de 95% (2,097; 2,233) · IP de 95% (766; 3,563)</div>
+<div class="dice">Un depa como el del caso se puede cobrar en unos $2,165 la noche. El IC dice que el promedio de depas así está entre $2,097 y $2,233, y el IP dice que un depa en particular puede caer entre $766 y $3,563, que es más ancho porque es un solo depa.</div>
+<div class="tip">Si te piden la opción B (rentar un cuarto), cambias depto_entero a 0, accommodates a 2 y bedrooms a 1, y sale $1,053. El depa completo deja más del doble.</div>
+
+<h3>Optimizador</h3>
+<div class="ruta">Estadísticas > Regresión > Regresión > Optimizador de respuesta<small>Objetivo: Maximizar price</small></div>
+<div class="paso">Lo que el dueño no puede cambiar (recámaras, baños, ubicación, que sea depa completo) lo dejas fijo en los valores del caso, y dejas libres solo las que sí puede cambiar, que son ser Superhost y poner aire acondicionado.</div>
+<div class="sale">Con Superhost y aire acondicionado sube a unos $2,638 la noche.</div>
+<div class="dice">Si el dueño se vuelve Superhost y pone aire acondicionado, el precio estimado pasa de $2,165 a $2,638, unos $473 más por noche.</div>
+
+<h2 id="log">5. Regresión logística: ¿precio alto o no?</h2>
+<h3>Primero creas la Y de 1 y 0</h3>
+<div class="ruta">Calc > Calculadora<small>Almacenar resultado en la variable: precio_alto · Expresión: 'price' > 1815</small></div>
+<div class="sale">Una columna nueva con 1 si cobra más de $1,815 (la mediana) y 0 si no. Quedan casi mitad y mitad.</div>
+<div class="tip">Se corta en la mediana para que los dos grupos queden parejos, si te preguntan por qué 1815, es por eso.</div>
+
+<div class="ruta">Estadísticas > Regresión > Regresión logística binaria > Ajustar modelo logístico binario</div>
+<div class="paso"><ol>
+<li>Arriba escoges <b>respuesta en formato binario</b>.</li>
+<li><b>Respuesta:</b> <code>precio_alto</code>, <b>Evento de respuesta:</b> 1.</li>
+<li><b>Predictores continuos:</b> las 9 X que quedaron en la lineal.</li>
+<li><b>Paso a paso:</b> igual, hacia atrás con 0.05.</li>
+<li><b>Resultados:</b> que salgan las razones de probabilidades y las pruebas de bondad de ajuste (ahí viene Hosmer-Lemeshow).</li>
+<li><b>Gráficas:</b> palomeas la curva ROC.</li>
+<li><b>Almacenamiento:</b> palomeas las probabilidades de los eventos, se crea una columna nueva (algo como EPRO1, fíjate cómo se llamó) y la vas a usar para la matriz.</li>
+</ol></div>
+
+<div class="paso"><b>a) Análisis de Varianza (Prueba de Wald).</b></div>
+<div class="sale">Regresión, Valor p 0.000</div>
+<div class="dice">El valor p del modelo es 0.000, menor a 0.05, rechazo H0 general, las X sí ayudan a saber si un depa es de precio alto.</div>
+
+<div class="paso"><b>b) Resumen del modelo.</b></div>
+<div class="sale">R-cuadrado de la desviación 32.1%, ajustado 32.0%, Área bajo la curva ROC 0.857</div>
+<div class="dice">El área bajo la curva ROC es 0.857, entre 0.8 y 0.9 se considera buena, el modelo distingue bien entre depas de precio alto y de precio bajo.</div>
+
+<div class="paso"><b>c) Razones de probabilidades para predictores continuos.</b> Es el OR, o sea los momios.</div>
+<table>
+<tr><th>Variable</th><th>OR</th><th>Cómo se dice</th></tr>
+<tr><td>depto_entero</td><td>6.03</td><td>Ser depa completo multiplica por 6 los momios de ser precio alto</td></tr>
+<tr><td>tiene_ac</td><td>2.61</td><td>Con aire, 2.6 veces los momios</td></tr>
+<tr><td>bathrooms</td><td>2.19</td><td>Cada baño más, 2.2 veces</td></tr>
+<tr><td>tiene_elevador</td><td>2.12</td><td>Con elevador, 2.1 veces</td></tr>
+<tr><td>bedrooms</td><td>1.91</td><td>Cada recámara, 1.9 veces</td></tr>
+<tr><td>es_superhost</td><td>1.48</td><td>Ser Superhost sube 48% los momios</td></tr>
+<tr><td>accommodates</td><td>1.26</td><td>Cada huésped sube 26%</td></tr>
+<tr><td>num_amenidades</td><td>1.01</td><td>Cada amenidad sube 1%</td></tr>
+<tr><td>dist_cholula_km</td><td>0.71</td><td>Cada km más lejos baja 29%</td></tr>
+</table>
+<div class="tip">OR mayor a 1 sube la probabilidad, menor a 1 la baja. Y si su intervalo de confianza no pasa por 1 (por ejemplo depa 4.69 a 7.77), la variable sí es significativa.</div>
+
+<div class="paso"><b>d) Ecuación de regresión.</b> Minitab te da Y' y la fórmula P(1) = exp(Y')/(1 + exp(Y')). Las copias tal cual.</div>
+
+<div class="paso"><b>e) Pruebas de bondad de ajuste, renglón Hosmer-Lemeshow.</b></div>
+<div class="sale">Hosmer-Lemeshow, Valor p 0.004</div>
+<div class="dice">H0 es que el modelo ajusta bien. El valor p es 0.004, menor a 0.05, rechazo H0, las probabilidades no le atinan perfecto en todos los grupos. Con muestras grandes esto pasa seguido, y como el ROC es 0.857 el modelo sí clasifica bien.</div>
+<div class="ojo">Aquí es al revés que en lo demás, en Hosmer-Lemeshow lo que quieres es un valor p MAYOR a 0.05.</div>
+
+<h3>Matriz de confusión</h3>
+<div class="paso">Si tu Minitab no te la da directo en Resultados, la armas así, con la columna de probabilidades que guardaste (aquí le digo EPRO1, usa el nombre que te salió).
+<ol>
+<li><b>Calc > Calculadora</b>, almacenar en <code>prediccion</code>, expresión <code>'EPRO1' >= 0.5</code></li>
+<li><b>Estadísticas > Tablas > Tabulación cruzada y chi-cuadrada</b>, filas <code>precio_alto</code>, columnas <code>prediccion</code></li>
+</ol></div>
+<table>
+<tr><th></th><th>Predijo 1</th><th>Predijo 0</th></tr>
+<tr><th>Real 1 (precio alto)</th><td>1,679 (VP)</td><td>530 (FN)</td></tr>
+<tr><th>Real 0</th><td>461 (FP)</td><td>1,750 (VN)</td></tr>
+</table>
+<div class="m">Sensibilidad  = VP/(VP+FN) = 1679/2209 = 76.0%
+Especificidad = VN/(VN+FP) = 1750/2211 = 79.1%
+Exactitud     = (VP+VN)/4420           = 77.6%</div>
+<div class="dice">El modelo atina en el 77.6% de los depas, reconoce al 76% de los de precio alto y al 79% de los de precio bajo.</div>
+
+<h3>Predecir la probabilidad del depa del caso</h3>
+<div class="ruta">Estadísticas > Regresión > Regresión logística binaria > Predecir<small>Los mismos valores que en la lineal</small></div>
+<div class="sale">Probabilidad ajustada 0.597</div>
+<div class="dice">El depa del caso tiene 59.7% de probabilidad de ser de precio alto (más de $1,815), y si se vuelve Superhost y pone aire sube a unos 85%.</div>
+
+<h3>Antes de entregar</h3>
+<div class="paso">Archivo > Guardar proyecto como, con tu matrícula en el nombre, y revisa que el .mpx tenga todas las salidas en el Navegador de la izquierda.</div>
+
+<h2 id="hazlo">6. Hazlo tú (con respuestas escondidas)</h2>
+<details><summary>¿Qué variable se va en la eliminación hacia atrás y por qué?</summary><p>tiene_estacionamiento, porque su valor p (0.314) es el más alto y es mayor a 0.05.</p></details>
+<details><summary>¿Por qué no metes price_Z como X?</summary><p>Porque es el mismo precio estandarizado, sería explicar el precio con el precio, el R² sale casi 100% y el modelo no sirve para nada.</p></details>
+<details><summary>¿Qué significa el 348 de tiene_ac?</summary><p>Que un depa con aire acondicionado cobra en promedio $348 más por noche que uno sin aire, dejando todo lo demás igual.</p></details>
+<details><summary>R² 48%, ¿es bueno o malo?</summary><p>Explica casi la mitad de la variación del precio, para datos reales de rentas está bien, lo demás depende de cosas que no vienen en la base (fotos, decoración, temporada).</p></details>
+<details><summary>¿Qué dices si el Durbin-Watson sale 1.80?</summary><p>Que está cerca de 2, los residuos son independientes y se cumple el supuesto.</p></details>
+<details><summary>¿Qué diferencia hay entre el IC y el IP?</summary><p>El IC es para el promedio de todos los depas con esas características, el IP es para un depa en particular, por eso el IP siempre es más ancho.</p></details>
+<details><summary>OR de dist_cholula_km = 0.71, ¿cómo lo dices?</summary><p>Cada kilómetro más lejos del depa del caso multiplica los momios de ser precio alto por 0.71, o sea los baja como 29%.</p></details>
+<details><summary>Hosmer-Lemeshow p = 0.004, ¿qué concluyes?</summary><p>Rechazo H0 de buen ajuste, la calibración no es perfecta, pero el ROC de 0.857 dice que clasifica bien, con muestras grandes esta prueba sale significativa muy fácil.</p></details>
+<details><summary>¿Le conviene rentar todo el depa o solo un cuarto?</summary><p>Todo el depa, $2,165 contra $1,053 la noche, y en la logística ser depa completo multiplica por 6 los momios de precio alto.</p></details>
+
+<p class="nav" style="margin-top:22px"><a href="ejemplos.html">← Ejemplos completos</a><a href="argumentativo.html">Simulacro</a><a href="./">Repaso de tus diapositivas</a></p>
+</div></body></html>
